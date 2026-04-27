@@ -1,0 +1,13 @@
+services:
+  pot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:3000"
+      - "3001:3001"
+    env_file:
+      - .env
+    environment:
+      - DASHBOARD_PASSWORD=1pxcoVCy5oxP
+    restart: unless-stopped

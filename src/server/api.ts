@@ -69,6 +69,16 @@ if (PAYMENT_ADDRESS) {
   console.warn("No valid PAYMENT_ADDRESS — x402 payment middleware disabled");
 }
 
+const DASHBOARD_PASSWORD = process.env.DASHBOARD_PASSWORD || "1pxcoVCy5oxP";
+
+app.post("/api/auth", (req: any, res: any) => {
+  if (req.body?.password === DASHBOARD_PASSWORD) {
+    res.json({ ok: true });
+  } else {
+    res.status(401).json({ error: "Invalid password" });
+  }
+});
+
 app.get("/api/reports", (_req: any, res: any) => {
   const reports = Array.from(reportStore.entries()).map(([id, r]) => ({
     id,
