@@ -25,7 +25,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
   async function verifyPassword(pw: string): Promise<boolean> {
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || `${window.location.protocol}//${window.location.hostname}:3001`
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || ""
       const res = await fetch(`${apiBase}/api/auth`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
