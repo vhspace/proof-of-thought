@@ -1,0 +1,12 @@
+node_modules
+dashboard/node_modules
+dashboard/.next
+.git
+.env
+build
+*.log
+.claude
+.cursor
+.devcontainer
+docs
+scripts
